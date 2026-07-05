@@ -1,0 +1,61 @@
+═══════════════════════════════════════════════════════════════
+  QUICK SETUP: Gmail Email for Order Notifications
+═══════════════════════════════════════════════════════════════
+
+STEP 1: Get Gmail App Password
+───────────────────────────────────────────────────────────────
+1. Go to: https://myaccount.google.com/security
+2. Enable "2-Step Verification" (if not already enabled)
+3. Go to "App passwords" section
+4. Select "Mail" → "Other (Custom name)" → Type "Laravel"
+5. Click "Generate"
+6. COPY the 16-character password (looks like: abcd efgh ijkl mnop)
+
+STEP 2: Update .env File
+───────────────────────────────────────────────────────────────
+Open your .env file and add/update these lines:
+
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USERNAME=moona20062005@gmail.com
+MAIL_PASSWORD=YOUR_16_CHARACTER_APP_PASSWORD_HERE
+MAIL_ENCRYPTION=tls
+MAIL_FROM_ADDRESS=moona20062005@gmail.com
+MAIL_FROM_NAME="Tanaar"
+
+⚠️ IMPORTANT: Replace YOUR_16_CHARACTER_APP_PASSWORD_HERE with the 
+   actual app password from Step 1 (remove spaces if any)
+
+STEP 3: Clear Config Cache
+───────────────────────────────────────────────────────────────
+Run this command in terminal:
+php artisan config:clear
+
+STEP 4: Test
+───────────────────────────────────────────────────────────────
+1. Place a test order in your application
+2. Complete payment
+3. Check the customer's email inbox (the email they used to register)
+4. Email should be sent FROM: moona20062005@gmail.com
+
+═══════════════════════════════════════════════════════════════
+TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════
+
+❌ Email not sending?
+   → Check storage/logs/laravel.log for errors
+   → Verify app password is correct (16 characters, no spaces)
+   → Make sure 2-Step Verification is enabled
+
+❌ "Authentication failed" error?
+   → You're using regular password instead of App Password
+   → Generate a new App Password and update .env
+
+❌ "Connection timeout"?
+   → Try changing MAIL_PORT to 465 and MAIL_ENCRYPTION to ssl
+   → Check if firewall is blocking port 587
+
+═══════════════════════════════════════════════════════════════
+
+
